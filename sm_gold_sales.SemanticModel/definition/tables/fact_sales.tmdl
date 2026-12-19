@@ -1,0 +1,190 @@
+table fact_sales
+	lineageTag: 3a9561db-90e6-4fa3-8403-91e576ea508e
+	sourceLineageTag: [dbo].[fact_sales]
+
+	measure 'Total Sales NZD' = SUM(fact_sales[SalesAmountNZD])
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: c340219c-d3b3-46a2-9348-02a832113e58
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-NZ"}
+
+	measure 'Total Quantity' = SUM(fact_sales[Quantity])
+		formatString: 0
+		lineageTag: c3f046cd-43b8-427b-a4a2-c1c75931c095
+
+		changedProperty = Name
+
+	measure 'Order Count' = DISTINCTCOUNT(fact_sales[OrderID])
+		formatString: 0
+		lineageTag: 0c9bf6fe-bb1d-401f-bd7a-02cd3ec734b6
+
+		changedProperty = Name
+
+	measure 'Average Order Value' = DIVIDE([Total Sales NZD], [Order Count])
+		lineageTag: 8c2af44a-9e2f-4f08-8fe9-f0f731fe50f8
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Equipment Sales' = CALCULATE([Total Sales NZD], dim_product[Category] = "Equipment")
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 77f4f073-4958-4d24-be7a-c31a05a59ac9
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"mi-NZ"}
+
+	measure 'Sales % of Total' = DIVIDE([Total Sales NZD], CALCULATE([Total Sales NZD], REMOVEFILTERS(dim_product)))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1994a8ae-737c-498b-a520-bb11b199cdb2
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Sales LY' = CALCULATE([Total Sales NZD], SAMEPERIODLASTYEAR(dim_date[Date]))
+		lineageTag: 1d0780f9-6be6-4482-9ec7-b497178b7dcf
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales YTD' = TOTALYTD([Total Sales NZD], dim_date[Date])
+		lineageTag: b3e7ff15-239c-49b2-8fe9-6d67d7d1e5d7
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OrderID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 6583f3a1-fe3f-4d19-b343-bf48daeec825
+		sourceLineageTag: OrderID
+		summarizeBy: none
+		sourceColumn: OrderID
+
+		changedProperty = IsHidden
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column OrderDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: d5bc2910-4929-47cd-8a5d-ba3ceedf0748
+		sourceLineageTag: OrderDate
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 8cbbc144-5f1b-4e26-96b4-4842ccdbd121
+		sourceLineageTag: CustomerKey
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 8efa758d-f471-44bf-a10b-2872b2693533
+		sourceLineageTag: ProductKey
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 04ec630c-3676-498d-9f9f-3d4f65fab741
+		sourceLineageTag: DateKey
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 30bd1aa7-4f34-45c3-98a1-9934d17f4328
+		sourceLineageTag: Quantity
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPriceNZD
+		dataType: double
+		sourceProviderType: float
+		lineageTag: a503cf29-ca5a-4ac2-b96c-ae590b108cc7
+		sourceLineageTag: UnitPriceNZD
+		summarizeBy: none
+		sourceColumn: UnitPriceNZD
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SalesAmountNZD
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 5b4ddc53-6ddc-4d4d-84eb-f6f3e459cb9b
+		sourceLineageTag: SalesAmountNZD
+		summarizeBy: sum
+		sourceColumn: SalesAmountNZD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Channel
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 3a3b067d-5b4b-4000-9cfe-538d7e79161f
+		sourceLineageTag: Channel
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_sales = entity
+		mode: directLake
+		source
+			entityName: fact_sales
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

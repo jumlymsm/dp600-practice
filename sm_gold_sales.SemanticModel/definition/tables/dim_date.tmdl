@@ -1,0 +1,102 @@
+table dim_date
+	lineageTag: 96aac67d-5862-4485-a38e-107f4e64e049
+	sourceLineageTag: [dbo].[dim_date]
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 871d0767-e815-4a44-a0b2-b6d3cd671fe6
+		sourceLineageTag: Date
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 4d6087f5-3478-41c7-86cd-9c57f4c93d4a
+		sourceLineageTag: DateKey
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 05128155-76fc-41d0-916c-a6236a69def1
+		sourceLineageTag: Year
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: f311f894-1cf4-4c39-b744-3d480d03578a
+		sourceLineageTag: MonthNumber
+		summarizeBy: none
+		sourceColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		sourceProviderType: varchar(20)
+		lineageTag: 528cde87-6d5d-4de7-8c4f-8d9609262eec
+		sourceLineageTag: MonthName
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: MonthNumber
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		sourceProviderType: varchar(2)
+		lineageTag: 754b142a-14e8-41af-81b6-86cc1dfe5a57
+		sourceLineageTag: Quarter
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 31d5d93b-147a-4a86-adf2-f3a02d43370a
+
+		level Year
+			lineageTag: 63bf985c-7b1f-4f5d-a36b-6241f1648fe0
+			column: Year
+
+		level Quarter
+			lineageTag: 96cb5530-2594-4463-9e00-80b4c496986a
+			column: Quarter
+
+		level MonthName
+			lineageTag: 7c3f3244-aaae-4cee-86c7-462278b008ec
+			column: MonthName
+
+		changedProperty = Name
+
+	partition dim_date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

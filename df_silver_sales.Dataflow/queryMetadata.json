@@ -1,0 +1,41 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "df_silver_sales",
+  "queryGroups": [],
+  "documentLocale": "en-GB",
+  "queriesMetadata": {
+    "orders": {
+      "queryId": "fbe6b4db-6571-4b99-a9ef-ee596535ebe3",
+      "queryName": "orders",
+      "loadEnabled": false
+    },
+    "orders_DataDestination": {
+      "queryId": "ade67746-f15d-4bcd-92c8-b2122cece55b",
+      "queryName": "orders_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "products": {
+      "queryId": "48b387d8-fa9b-419d-af63-0d3645bcb5ec",
+      "queryName": "products",
+      "loadEnabled": false
+    },
+    "products_DataDestination": {
+      "queryId": "c1412718-feaa-49b1-a3c6-c6d0d7eb3791",
+      "queryName": "products_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"676fc04b-718c-43eb-bb5e-40754da5cfe9\",\"DatasourceId\":\"2dbee3f2-b338-490a-b6c4-3712314d3e29\"}"
+    }
+  ],
+  "allowNativeQueries": false
+}

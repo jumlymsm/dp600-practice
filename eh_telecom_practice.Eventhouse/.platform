@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Eventhouse",
+    "displayName": "eh_telecom_practice",
+    "description": "eh_telecom_practice"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ccd5c1a9-c1ce-b10d-437f-123238654a1f"
+  }
+}

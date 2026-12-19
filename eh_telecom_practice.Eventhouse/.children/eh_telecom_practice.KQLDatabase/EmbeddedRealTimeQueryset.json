@@ -1,0 +1,22 @@
+{
+  "queryset": {
+    "version": "1.0.0",
+    "dataSources": [
+      {
+        "id": "007377f5-793a-4ff3-8c72-62e0a549b639",
+        "clusterUri": "https://trd-qzhms9k62ec0dej7wy.z2.kusto.fabric.microsoft.com",
+        "type": "Fabric",
+        "databaseItemId": "4ac13f16-147e-4a94-a957-f6c6997955cd"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "4c636512-3473-4fc9-af02-1ab90cd10f81",
+        "content": "IoT\n| extend j = todynamic(rawdata)\n| project workOrderId = tostring(j.workOrderId),\n          machineId   = tostring(j.machineId),\n          sensorCount = array_length(j.data)\n| take 10\n\n.create table IoT_Silver (workOrderId:string, machineId:string, sensorCount:int)\n\n.create-or-alter function IoT_Parse() {\n    IoT\n    | extend j = todynamic(rawdata)\n    | project workOrderId = tostring(j.workOrderId),\n              machineId   = tostring(j.machineId),\n              sensorCount = toint(array_length(j.data))\n}\n\n.alter table IoT_Silver policy update\n@'[{\"IsEnabled\": true, \"Source\": \"IoT\", \"Query\": \"IoT_Parse()\", \"IsTransactional\": false}]'\n\n.set-or-append IoT_Silver <| IoT_Parse()\n\nIoT_Silver\n| count\n\n\n.create materialized-view with (backfill=true) IoT_Gold_MachineSummary on table IoT_Silver\n{\n    IoT_Silver\n    | summarize Messages = count(), TotalSensorReadings = sum(sensorCount) by machineId\n}\n\nIoT_Gold_MachineSummary\n| order by Messages desc",
+        "title": "Tab",
+        "dataSourceId": "007377f5-793a-4ff3-8c72-62e0a549b639"
+      }
+    ],
+    "querysetType": "Embedded"
+  }
+}

@@ -1,0 +1,7 @@
+role Auckland_Only
+	modelPermission: read
+
+	tablePermission dim_customer = [City] == "Auckland"
+
+	annotation PBI_Id = eb68831c39b84ba697631b8f37b8e933
+

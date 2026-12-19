@@ -1,0 +1,16 @@
+// KQL script
+// Use management commands in this script to configure your database items, such as tables, functions, materialized views, and more.
+
+
+.create-merge table IoT (rawdata:dynamic) 
+.create-merge table IoT_Silver (workOrderId:string, machineId:string, sensorCount:int) 
+.create-or-alter function with (skipvalidation = "true") IoT_Parse() {
+    IoT
+    | extend j = todynamic(rawdata)
+    | project workOrderId = tostring(j.workOrderId),
+              machineId   = tostring(j.machineId),
+              sensorCount = toint(array_length(j.data))
+}
+.create-or-alter materialized-view  IoT_Gold_MachineSummary on table IoT_Silver { IoT_Silver
+    | summarize Messages = count(), TotalSensorReadings = sum(sensorCount) by machineId }
+.alter table IoT_Silver policy update "[{\"IsEnabled\":true,\"Source\":\"IoT\",\"Query\":\"IoT_Parse()\",\"IsTransactional\":false,\"PropagateIngestionProperties\":false,\"ManagedIdentity\":null}]"

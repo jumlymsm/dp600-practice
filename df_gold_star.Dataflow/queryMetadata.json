@@ -1,0 +1,64 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "df_gold_star",
+  "queryGroups": [],
+  "documentLocale": "en-GB",
+  "queriesMetadata": {
+    "dim_customer": {
+      "queryId": "c33e0415-94e4-4ba5-96aa-077f55bc29d3",
+      "queryName": "dim_customer"
+    },
+    "dim_customer_DataDestination": {
+      "queryId": "9b61d560-ca25-4376-969e-a9ed2e1e8eaf",
+      "queryName": "dim_customer_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "dim_date": {
+      "queryId": "c517e2ea-0459-4b03-87f5-5f1db004e82e",
+      "queryName": "dim_date"
+    },
+    "dim_date_DataDestination": {
+      "queryId": "31964367-2197-4f10-8d6a-64c25d578d91",
+      "queryName": "dim_date_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "dim_product": {
+      "queryId": "bfeadea0-ae11-43b6-b8ad-b9b89d3058de",
+      "queryName": "dim_product"
+    },
+    "dim_product_DataDestination": {
+      "queryId": "bd87f87f-ca53-46f2-b683-eca9317c35a8",
+      "queryName": "dim_product_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "fact_sales": {
+      "queryId": "63838338-f609-4cf5-92ea-0d348ee8c571",
+      "queryName": "fact_sales"
+    },
+    "fact_sales_DataDestination": {
+      "queryId": "db32d3ea-7d35-43db-9eb8-cdd017e32c39",
+      "queryName": "fact_sales_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"676fc04b-718c-43eb-bb5e-40754da5cfe9\",\"DatasourceId\":\"2dbee3f2-b338-490a-b6c4-3712314d3e29\"}"
+    },
+    {
+      "path": "Warehouse",
+      "kind": "Warehouse",
+      "connectionId": "{\"ClusterId\":\"676fc04b-718c-43eb-bb5e-40754da5cfe9\",\"DatasourceId\":\"51999dad-62b5-4296-92ec-b9de40b8206c\"}"
+    }
+  ],
+  "allowNativeQueries": false
+}

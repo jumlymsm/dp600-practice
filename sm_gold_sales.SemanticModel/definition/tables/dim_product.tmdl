@@ -1,0 +1,70 @@
+table dim_product
+	lineageTag: b8b8ddb1-e754-43c3-af0d-c09e0eb4d513
+	sourceLineageTag: [dbo].[dim_product]
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 4263c052-5813-44a7-a661-7cd06c540d11
+		sourceLineageTag: ProductKey
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 4ab1e103-5c91-4310-98a3-c9a1dfdb9dd7
+		sourceLineageTag: ProductID
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: d61589a2-e584-404b-861a-4b88e0f38ddc
+		sourceLineageTag: ProductName
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: c52ce028-6c4d-4f21-8346-2101803ad419
+		sourceLineageTag: Category
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column ListPriceNZD
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 6f07a70a-f641-4b88-9b51-310b091a3374
+		sourceLineageTag: ListPriceNZD
+		summarizeBy: none
+		sourceColumn: ListPriceNZD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_product = entity
+		mode: directLake
+		source
+			entityName: dim_product
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

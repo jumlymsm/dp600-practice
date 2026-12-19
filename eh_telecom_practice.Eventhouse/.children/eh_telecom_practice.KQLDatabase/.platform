@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "KQLDatabase",
+    "displayName": "eh_telecom_practice"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "997955cd-f6c6-a957-4a94-147e4ac13f16"
+  }
+}
