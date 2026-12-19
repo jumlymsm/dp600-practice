@@ -63,6 +63,12 @@ table fact_sales
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure 'Sales Count' = COUNTROWS(fact_sales)
+		formatString: 0
+		lineageTag: 6bb42210-5221-4be9-a125-99eb50ca7722
+
+		changedProperty = Name
+
 	column OrderID
 		dataType: int64
 		isHidden
